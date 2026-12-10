@@ -15,6 +15,12 @@ permissions:
 jobs:
   analyze:
     name: analyze (${{ matrix.language }})
+    # Code scanning SARIF upload is not available on private repos without
+    # GitHub Advanced Security (verified 2026-12-10: analysis completed and
+    # exported SARIF, the upload step failed "Resource not accessible by
+    # integration"). The slice is staged private until its public flip;
+    # this job activates automatically when the repo becomes public.
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
