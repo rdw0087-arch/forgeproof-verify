@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (ubuntu, py3.12, node 24)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Parity and fixture tests
+        run: python -B -m unittest discover -s tests
+
+      # Static analysis (OpenSSF Best Practices: static_analysis).
+      # Versions are pinned; bump deliberately in their own PR.
+      - name: Static analysis (Ruff critical + Bandit)
+        run: |
+          python -m pip install "ruff==0.14.8" "bandit==1.8.6"
+          ruff check --select E9,F63,F7,F82 reference tests
+          bandit -r reference -ll -ii -q
+
+      - name: Whitespace check
+        shell: bash
+        run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD

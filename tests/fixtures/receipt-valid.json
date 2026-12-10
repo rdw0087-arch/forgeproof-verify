@@ -1,0 +1,43 @@
+{
+  "receipt": {
+    "schema": "vitalis.forgeproof.receipt.v1",
+    "receipt_version": 1,
+    "previous_body_sha256": null,
+    "receipt_id": "fixture-0001",
+    "issued_utc": "2026-12-10T00:00:00Z",
+    "subject": {
+      "file_sha256": "fdfa6723bd735fbd018412ff7c885c87d32cb6551a301d1ce6dbf98f028828e2",
+      "file_name": "fixture-audio.bin"
+    },
+    "asserted": {
+      "artist": "Beyonc\u00e9 \u2014 \u201cquotes\u201d \\ back\\slash",
+      "title": "Tab\tNew\nline \u0001 ctl \ud83c\udfb8 emoji \u2028 sep",
+      "contributors": [
+        {
+          "name": "Zo\u00eb",
+          "role": "\u00e9crivain",
+          "share": "100"
+        }
+      ],
+      "statement": "</script><img src=x onerror=alert(1)>"
+    },
+    "limits": [
+      "Records assertions and byte integrity at a time. Not proof of ownership, authorship or human creation.",
+      "Not legal advice, not a copyright registration, and not a distributor or store approval.",
+      "Status is an operational rule result inside ForgeProof\u2122, not a legal conclusion.",
+      "Acoustic watermarks and proprietary classifiers are not scanned.",
+      "An RFC 3161 token from FreeTSA is an independent timestamp, not a qualified trust service.",
+      "Disclosure and AI-credit answers are the uploader's own statements, recorded as given; they are not independently verified.",
+      "Not affiliated with any distributor or platform, and not a guarantee of acceptance, reinstatement or payment."
+    ]
+  },
+  "body_sha256": "6a0a128629dd0a78f71a08a66dd8b24d84991b95e2a04f0d684ff3e7f8a8b42f",
+  "signature": {
+    "alg": "Ed25519",
+    "public_key_b64url": "wrihocZJJvDHapCHcB-rfLEfDiMQaGAZ77NVnbHk9uA",
+    "key_id": "3c9820c4e507137c",
+    "sig_b64url": "Jzzy_F2Plm07yYjvrkkLA0IME2XwtI_Vv1fRwmGZUHDZCkrAM6Wp2tuXmwj3sk74HSu8RJFy8lsCdMhlk9BJAw",
+    "signed_bytes": "canonical JSON of receipt (sorted keys, no spaces, ASCII escapes)"
+  },
+  "timestamp": null
+}

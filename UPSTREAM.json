@@ -1,0 +1,11 @@
+{
+  "upstream_repo": "rdw0087-arch/forgeproof-production",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "609040cc088aa20767e240a2e315fdc857970fbd",
+  "extracted_2026-12-10": {
+    "verify/verify.js": "45e35f3ca125781deb77d7e90a12397ff63fbfb9bf53ee3f15b4b9b018f2149a",
+    "verify/verify.html": "efea5be03b835ca1fc8235fb4d2f94253e39bad9439d7856c828a595966552b6",
+    "reference/canonical.py": "EXTRACTED from receipt.py canonical_bytes/_assert_json_safe/sha256_hex; receipt.py at upstream commit differs from the feature-branch worktree only in build_body params - canonicalization identical"
+  },
+  "rule": "Fixes flow upstream -> slice only. Never edit verify.js/verify.html in the slice; land the fix in forgeproof-production, then re-cut the slice and update these hashes."
+}
