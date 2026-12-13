@@ -1,0 +1,1 @@
+{"description":"Hosted ForgeProof™ Release Receipt verification endpoint (Cloudflare Worker). Reuses verify/verify.js unchanged.","name":"forgeproof-verify-worker","private":true,"scripts":{"deploy:staging":"wrangler deploy","dev":"wrangler dev","test":"node test/handler.test.mjs"},"type":"module","version":"0.1.0"}

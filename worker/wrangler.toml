@@ -1,0 +1,14 @@
+# ForgeProof™ receipt verification endpoint — STAGING worker.
+# Staging only: workers_dev route, no custom domain. The production route
+# (musicforge-ai.com/api/receipt/…) is a separate deploy on Dean's separate
+# go, after the LawForge scan of the response/docs wording.
+name = "forgeproof-verify-staging"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+# Per-IP rate limit for the verify endpoint (60 requests / 60 seconds).
+[[ratelimits]]
+name = "VERIFY_RL"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
