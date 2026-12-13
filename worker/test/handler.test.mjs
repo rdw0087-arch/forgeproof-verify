@@ -126,6 +126,11 @@ await t("health / signers / openapi / 405 / 404", async () => {
 
   const n = await call("GET", "/nope");
   assert.equal(n.status, 404);
+
+  const root = await call("GET", "/");
+  assert.equal(root.status, 200);
+  assert.equal(root.json.spec, "vitalis.forgeproof.receipt.v1");
+  assert.ok(root.json.endpoints.verify.includes("/api/receipt/verify/v1"));
 });
 
 console.log(`\n${passed} test groups passed`);

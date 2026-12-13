@@ -154,6 +154,24 @@ async function handleVerify(request, env) {
   });
 }
 
+function handleRoot() {
+  return json(200, {
+    service: "ForgeProof™ receipt verification",
+    spec: SPEC_SCHEMA,
+    what_this_does:
+      "Checks the integrity of a signed ForgeProof™ Release Receipt: that its bytes and " +
+      "assertions existed together when signed. It does not prove ownership, authorship, " +
+      "human creation, copyright status, or distributor acceptance.",
+    endpoints: {
+      verify: "POST /api/receipt/verify/v1",
+      signers: "GET /api/receipt/signers/v1",
+      health: "GET /api/receipt/verify/v1/health",
+      openapi: "GET /api/receipt/openapi.json",
+    },
+    spec_and_offline_verifier: "https://github.com/rdw0087-arch/forgeproof-verify",
+  });
+}
+
 function handleSigners() {
   const signers = Object.entries(KNOWN_SIGNERS).map(([key_id, e]) => ({
     key_id,
@@ -184,6 +202,9 @@ export default {
     }
 
     try {
+      if (path === "/" && request.method === "GET") {
+        return handleRoot();
+      }
       if (path === "/api/receipt/verify/v1") {
         if (request.method === "POST") return await handleVerify(request, env);
         if (request.method === "GET") {
