@@ -1,5 +1,7 @@
 # ForgeProof™ Receipt Verifier (public slice)
 
+[![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/rdw0087-arch/forgeproof-verify?style=flat-square&logo=coderabbit&label=CodeRabbit%20Reviews&color=FF570A)](https://coderabbit.ai)
+
 Verify a ForgeProof™ **Release Receipt** without trusting a Vitalis server:
 the verifier runs entirely in your browser, offline, and uploads nothing.
 
